@@ -1,6 +1,6 @@
 extends CharacterBody2D
 const PANTALLA_MUERTE = preload("res://Escenas/Mundos/Menusgeneral/Pantalla de muerde.tscn")
-const SPEED_BASE := 1000
+const SPEED_BASE := 200
 var velocidad_base_actual := SPEED_BASE
 var velocidad_actual := SPEED_BASE
 var temporizador_velocidad: Timer
@@ -8,7 +8,8 @@ var current_dir := "down"
 @export var vida_maxima := 100
 var vida := 100
 var player_alive := true
-@export var daño_ataque := 200
+@export var daño_ataque_base: int = 20
+var daño_ataque: int = 20
 var attack_ip := false
 var enemigos_golpeados = []
 var pociones := 0
@@ -20,7 +21,7 @@ func _ready():
 	pociones = GameState.pociones
 	velocidad_base_actual = SPEED_BASE + GameState.bono_velocidad
 	velocidad_actual = velocidad_base_actual
-	daño_ataque = 200 + GameState.bono_danio
+	daño_ataque = daño_ataque_base + GameState.bono_danio
 	# Actualizamos la barra de vida visualmente en el primer fotograma de la nueva escena
 	call_deferred("actualizar_barra_vida")
 	temporizador_velocidad = Timer.new()
