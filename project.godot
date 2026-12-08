@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Dungeons And Pixels  github"
+config/name="Error 220 Github"
 run/main_scene="uid://yhwi0wb6n8n2"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://Arte/icon.svg"
