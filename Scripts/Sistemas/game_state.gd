@@ -1,6 +1,7 @@
 extends Node
 signal inventario_cambiado
-
+var escena_destino: String = ""
+var punto_destino: String = ""
 var nivel_reparado: bool = false
 var vida_maxima: int = 100
 var vida_actual: int = 100
