@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbybir4bowubj"]
 
-[ext_resource type="Script" uid="uid://8gu5144sbkny" path="res://Script/Moneda.gd" id="1_8fyj0"]
+[ext_resource type="Script" uid="uid://8gu5144sbkny" path="res://Scripts/Inventario/Moneda.gd" id="1_8fyj0"]
 [ext_resource type="Texture2D" uid="uid://d06va2rf54b3d" path="res://Arte/monbit.png" id="2_f7lkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qtvdv"]

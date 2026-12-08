@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cxmdkij3qpfnc"]
 
-[ext_resource type="Script" uid="uid://diuejb6dlnqcq" path="res://Script/Jugador/Recolecciondeobjetos.gd" id="1_0cq0n"]
+[ext_resource type="Script" uid="uid://diuejb6dlnqcq" path="res://Scripts/Inventario/Recolecciondeobjetos.gd" id="1_0cq0n"]
 [ext_resource type="Texture2D" uid="uid://bciusnh1aqweb" path="res://Arte/item 2.png" id="1_67x3a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cq0n"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cx488ne5o6y4e"]
 
 [ext_resource type="Texture2D" uid="uid://b2mkp8qfpqyde" path="res://Arte/enemigo bug1.png" id="1_bnx68"]
-[ext_resource type="Script" uid="uid://chx51tsg1a5ac" path="res://Script/enemigo.gd" id="1_j8qs0"]
+[ext_resource type="Script" uid="uid://chx51tsg1a5ac" path="res://Scripts/Personajes/Enemigos/enemigo.gd" id="1_j8qs0"]
 [ext_resource type="Texture2D" uid="uid://b8nfy80ojv26n" path="res://Arte/enemigo bug2.png" id="2_j8qs0"]
 [ext_resource type="Texture2D" uid="uid://d3owjae74ej61" path="res://Arte/enemigo bug3.png" id="3_57rph"]
 [ext_resource type="Texture2D" uid="uid://csagkqyxe7ipk" path="res://Arte/enemigo bug4.png" id="4_db8mt"]

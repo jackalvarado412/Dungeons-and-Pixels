@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvaxdrt3b833o"]
 
-[ext_resource type="Script" uid="uid://d1kvebey3j363" path="res://Script/PERSONAJES/Ogresa.gd" id="1_arygp"]
+[ext_resource type="Script" uid="uid://d1kvebey3j363" path="res://Scripts/Personajes/NPC/Ogresa.gd" id="1_arygp"]
 [ext_resource type="Texture2D" uid="uid://caygy6pkdpno0" path="res://Arte/Ogresa/momentaneo por IA (NO FINAL)/ogresa_idle.png" id="1_pxim2"]
 [ext_resource type="Texture2D" uid="uid://di6h0ypyoic61" path="res://Arte/Ogresa/momentaneo por IA (NO FINAL)/ogresa_attack.png" id="2_31ufs"]
 

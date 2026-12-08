@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvaxdrt3b833o"]
 
-[ext_resource type="Script" uid="uid://d1kvebey3j363" path="res://Script/PERSONAJES/Ogresa.gd" id="1_arygp"]
+[ext_resource type="Script" uid="uid://d1kvebey3j363" path="res://Scripts/Personajes/NPC/Ogresa.gd" id="1_arygp"]
 [ext_resource type="Texture2D" uid="uid://bgbssuri0t1qo" path="res://Arte/Claud_sprite.png" id="2_31ufs"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_31ufs"]
