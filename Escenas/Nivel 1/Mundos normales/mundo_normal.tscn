@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://yto7nixbukko" path="res://Arte/arbol (1).png" id="3_m1wv4"]
 [ext_resource type="PackedScene" uid="uid://dbhjm366egx3a" path="res://Escenas/Personajes/barra_de_vida.tscn" id="4_em5sn"]
 [ext_resource type="PackedScene" uid="uid://phk4nk0kbkkk" path="res://Escenas/Personajes/Player.tscn" id="5_em5sn"]
-[ext_resource type="Script" uid="uid://pls137iaeew6" path="res://Scripts/Transiciones/Nivel 1/Normales/TPArribaACueva.gd" id="5_fbjao"]
+[ext_resource type="Script" uid="uid://bo6f6onplfb0b" path="res://Scripts/Transiciones/Teletransporte.gd" id="5_vo565"]
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="6_fbjao"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ok8la"]
@@ -389,7 +389,9 @@ offset_right = 985.0
 offset_bottom = 1292.0
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=370311827]
-script = ExtResource("5_fbjao")
+script = ExtResource("5_vo565")
+escena_destino = "uid://b4oxvw6meq4f8"
+punto_destino = "EntradaPrincipal"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1960709566]
 position = Vector2(575, 223)
@@ -400,6 +402,9 @@ shape = SubResource("CapsuleShape2D_fbjao")
 
 [node name="Player" parent="." unique_id=824008184 instance=ExtResource("5_em5sn")]
 position = Vector2(606, 700)
+
+[node name="SalidaCueva" type="Marker2D" parent="." unique_id=16963412]
+position = Vector2(574, 349)
 
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Player" method="_on_area_2d_2_body_entered"]

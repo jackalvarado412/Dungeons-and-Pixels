@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://phk4nk0kbkkk" path="res://Escenas/Personajes/Player.tscn" id="3_mpgyo"]
 [ext_resource type="PackedScene" uid="uid://dbhjm366egx3a" path="res://Escenas/Personajes/barra_de_vida.tscn" id="3_vbx7w"]
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="4_1kb4b"]
-[ext_resource type="Script" uid="uid://pls137iaeew6" path="res://Scripts/Transiciones/Nivel 1/Normales/TPArribaACueva.gd" id="5_ygwc8"]
+[ext_resource type="Script" uid="uid://bo6f6onplfb0b" path="res://Scripts/Transiciones/Teletransporte.gd" id="6_u70ny"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5xgis"]
 texture = ExtResource("1_muied")
@@ -984,11 +984,16 @@ offset_bottom = 1895.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=815902980]
 position = Vector2(531, 704)
-script = ExtResource("5_ygwc8")
+script = ExtResource("6_u70ny")
+escena_destino = "uid://b4oxvw6meq4f8"
+punto_destino = "SalidaDerecha"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1947381403]
 position = Vector2(623, -437)
 rotation = -3.1415927
 shape = SubResource("CapsuleShape2D_ygwc8")
+
+[node name="EntradaCueva" type="Marker2D" parent="." unique_id=1587973975]
+position = Vector2(1062, 253)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

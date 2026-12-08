@@ -113,6 +113,7 @@ const MAPAS_NORMALES := {
 func _ready() -> void:
 	get_tree().scene_changed.connect(_al_cambiar_escena)
 	inicializar_inventario()
+	
 
 func inicializar_inventario() -> void:
 	if slots_inventario.size() < MAX_SLOTS:
@@ -209,6 +210,21 @@ func derrotar_jefe() -> void:
 	reparar_mapa_actual()
 
 func _al_cambiar_escena() -> void:
+	if escena_destino.is_empty() or punto_destino.is_empty():
+		return
+	await get_tree().process_frame
+	var escena_actual = get_tree().current_scene
+	var marcador = escena_actual.find_child(punto_destino, true, false)
+	if marcador == null:
+		push_warning("No se encontró el marcador: " + punto_destino)
+		return
+	var jugadores = get_tree().get_nodes_in_group("Jugador")
+	if jugadores.is_empty():
+		push_warning("No se encontró al jugador en el grupo Jugador")
+		return
+	jugadores[0].global_position = marcador.global_position
+	escena_destino = ""
+	punto_destino = ""
 	if nivel_reparado:
 		reparar_mapa_actual()
 

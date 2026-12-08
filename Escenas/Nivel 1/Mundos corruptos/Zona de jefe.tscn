@@ -370,11 +370,14 @@ script = ExtResource("6_e603d")
 position = Vector2(537, 686)
 
 [node name="LimitedeCamara" type="ReferenceRect" parent="." unique_id=1803485110]
-offset_left = -93.0
-offset_top = -257.0
-offset_right = 2193.0
-offset_bottom = 887.0
+offset_left = -86.0
+offset_top = -271.0
+offset_right = 2200.0
+offset_bottom = 873.0
 
 [node name="barra de vida" parent="LimitedeCamara" unique_id=2113630282 instance=ExtResource("5_sf1yi")]
 
 [node name="Inventario_hud" parent="." unique_id=1849380305 instance=ExtResource("8_ojdc1")]
+
+[node name="Entrada Jefe" type="Marker2D" parent="." unique_id=1763015084]
+position = Vector2(541, 577)

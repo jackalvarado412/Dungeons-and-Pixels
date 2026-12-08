@@ -396,3 +396,6 @@ position = Vector2(562, 192)
 script = ExtResource("6_xbbnm")
 
 [node name="Inventario_hud" parent="." unique_id=1849380305 instance=ExtResource("8_3xkjy")]
+
+[node name="InstaKill" type="Marker2D" parent="." unique_id=1929420497]
+position = Vector2(578, 320)

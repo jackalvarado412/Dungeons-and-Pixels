@@ -8,7 +8,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if not activar_automaticamente:
 		return
-	if body.is_in_group("Player"):
+	if body.is_in_group("Jugador"):
 		_teletransportar()
 func _teletransportar() -> void:
 	if not puede_teletransportar:

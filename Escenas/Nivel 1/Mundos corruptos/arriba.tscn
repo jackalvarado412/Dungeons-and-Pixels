@@ -4,8 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://6nfbudmvf1ar" path="res://Arte/Mapa/tileset.png" id="1_tebpy"]
 [ext_resource type="PackedScene" uid="uid://phk4nk0kbkkk" path="res://Escenas/Personajes/Player.tscn" id="2_k60hq"]
 [ext_resource type="PackedScene" uid="uid://cx488ne5o6y4e" path="res://Escenas/Personajes/enemigo.tscn" id="3_6555k"]
-[ext_resource type="Script" uid="uid://trwkp5gejkq7" path="res://Scripts/Transiciones/Nivel 1/Corruptos/TpalJefe.gd" id="4_k60hq"]
-[ext_resource type="Script" uid="uid://bxex47km3dsn1" path="res://Scripts/Transiciones/Nivel 1/Corruptos/VolverAlInicioArriba.gd" id="5_6555k"]
+[ext_resource type="Script" uid="uid://bo6f6onplfb0b" path="res://Scripts/Transiciones/Teletransporte.gd" id="5_bmj0v"]
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="7_c7tix"]
 [ext_resource type="PackedScene" uid="uid://dbhjm366egx3a" path="res://Escenas/Personajes/barra_de_vida.tscn" id="7_vjl2t"]
 
@@ -340,14 +339,18 @@ position = Vector2(662, 122)
 position = Vector2(526, -40)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1237462451]
-script = ExtResource("4_k60hq")
+script = ExtResource("5_bmj0v")
+escena_destino = "uid://cyr1a6r1ox6l6"
+punto_destino = "Entrada Jefe"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=830333964]
 position = Vector2(533, -230)
 shape = SubResource("CapsuleShape2D_6555k")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=420582922]
-script = ExtResource("5_6555k")
+script = ExtResource("5_bmj0v")
+escena_destino = "uid://ctwowipfsvji1"
+punto_destino = "EntradaArriba"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1778017201]
 position = Vector2(526, 691)
@@ -363,6 +366,12 @@ offset_right = 699.0
 offset_bottom = 671.0
 
 [node name="barra de vida" parent="." unique_id=974127007 instance=ExtResource("7_vjl2t")]
+
+[node name="EntradaBaja" type="Marker2D" parent="." unique_id=2100618828]
+position = Vector2(532, 590)
+
+[node name="EntradaAlta" type="Marker2D" parent="." unique_id=1420802758]
+position = Vector2(531, -109)
 
 [connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

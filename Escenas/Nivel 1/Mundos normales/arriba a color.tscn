@@ -3,9 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://6nfbudmvf1ar" path="res://Arte/Mapa/tileset.png" id="1_g7moc"]
 [ext_resource type="Texture2D" uid="uid://0vghit7jckp" path="res://Arte/decos mazmorra01.png" id="2_8rfxm"]
 [ext_resource type="PackedScene" uid="uid://phk4nk0kbkkk" path="res://Escenas/Personajes/Player.tscn" id="3_8rfxm"]
-[ext_resource type="Script" uid="uid://pls137iaeew6" path="res://Scripts/Transiciones/Nivel 1/Normales/TPArribaACueva.gd" id="5_4ikks"]
 [ext_resource type="PackedScene" uid="uid://dbhjm366egx3a" path="res://Escenas/Personajes/barra_de_vida.tscn" id="5_bymfd"]
-[ext_resource type="Script" uid="uid://f4is2n3ycrvk" path="res://Scripts/Transiciones/Nivel 1/Normales/TPArribaAJefe.gd" id="6_4ikks"]
+[ext_resource type="Script" uid="uid://bo6f6onplfb0b" path="res://Scripts/Transiciones/Teletransporte.gd" id="5_emf8p"]
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="7_wbidd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rk4j8"]
@@ -346,7 +345,9 @@ position = Vector2(544, 586)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=271577728]
 position = Vector2(531, 704)
-script = ExtResource("5_4ikks")
+script = ExtResource("5_emf8p")
+escena_destino = "uid://b4oxvw6meq4f8"
+punto_destino = "SalidaArriba"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1236723653]
 position = Vector2(-3, -41)
@@ -355,7 +356,9 @@ shape = SubResource("CapsuleShape2D_wbidd")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=434970322]
 position = Vector2(526, -238)
-script = ExtResource("6_4ikks")
+script = ExtResource("5_emf8p")
+escena_destino = "uid://otg0m07sl7pw"
+punto_destino = "Entrada"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=799134107]
 position = Vector2(3, 14)
@@ -363,6 +366,12 @@ rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_wbidd")
 
 [node name="Inventario_hud" parent="." unique_id=1849380305 instance=ExtResource("7_wbidd")]
+
+[node name="EntradaAlta" type="Marker2D" parent="." unique_id=1763066339]
+position = Vector2(526, -114)
+
+[node name="EntradaBaja" type="Marker2D" parent="." unique_id=255530316]
+position = Vector2(529, 539)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]

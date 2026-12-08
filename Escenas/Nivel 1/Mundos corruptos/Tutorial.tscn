@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://c8tt1og2l618l" path="res://Scripts/Sistemas/LimiteCamara.gd" id="1_wg3hg"]
 [ext_resource type="Texture2D" uid="uid://6nfbudmvf1ar" path="res://Arte/Mapa/tileset.png" id="2_24xiq"]
 [ext_resource type="Texture2D" uid="uid://bucxatskl7qij" path="res://Arte/Ataque.png" id="2_sagob"]
-[ext_resource type="Script" uid="uid://4ey0hthet6ip" path="res://Scripts/Transiciones/Nivel 1/Corruptos/TP.gd" id="3_sagob"]
 [ext_resource type="Texture2D" uid="uid://bvb4fso7nvomp" path="res://Arte/flechas.png" id="4_dsd57"]
 [ext_resource type="PackedScene" uid="uid://phk4nk0kbkkk" path="res://Escenas/Personajes/Player.tscn" id="4_kso6c"]
 [ext_resource type="Texture2D" uid="uid://dfpsw7dad8vd4" path="res://Arte/interactuar.png" id="5_5qop4"]
 [ext_resource type="PackedScene" uid="uid://cx488ne5o6y4e" path="res://Escenas/Personajes/enemigo.tscn" id="5_dsd57"]
 [ext_resource type="Texture2D" uid="uid://sp0y0q7uqly8" path="res://Arte/Ataque (1).png" id="6_kso6c"]
 [ext_resource type="PackedScene" uid="uid://dbhjm366egx3a" path="res://Escenas/Personajes/barra_de_vida.tscn" id="7_ivltl"]
+[ext_resource type="Script" uid="uid://bo6f6onplfb0b" path="res://Scripts/Transiciones/Teletransporte.gd" id="7_rdpv6"]
 [ext_resource type="PackedScene" uid="uid://cxmdkij3qpfnc" path="res://Escenas/Items/MemoriaRAM.tscn" id="11_5qop4"]
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="11_dsd57"]
 [ext_resource type="PackedScene" uid="uid://bjsl5i6hkw2d0" path="res://Escenas/Items/DISCODURO.tscn" id="11_ybhnc"]
@@ -167,7 +167,9 @@ layer_5/tile_data = PackedInt32Array(2228244, 65536, 0, 2293777, 2, 1, 2228242, 
 
 [node name="Area2D" type="Area2D" parent="." unique_id=679257893]
 position = Vector2(1, 5)
-script = ExtResource("3_sagob")
+script = ExtResource("7_rdpv6")
+escena_destino = "uid://dx0qk20tm1vn8"
+punto_destino = "PuntoInicio"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=212754596]
 position = Vector2(572, -359)

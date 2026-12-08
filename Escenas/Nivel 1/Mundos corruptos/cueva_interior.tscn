@@ -4,10 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cx488ne5o6y4e" path="res://Escenas/Personajes/enemigo.tscn" id="2_sbgkt"]
 [ext_resource type="PackedScene" uid="uid://phk4nk0kbkkk" path="res://Escenas/Personajes/Player.tscn" id="3_ausyq"]
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="3_nm20q"]
-[ext_resource type="Script" uid="uid://caht6b0mqxdjx" path="res://Scripts/Transiciones/Nivel 1/Corruptos/TpIzquierda.gd" id="5_v1evm"]
-[ext_resource type="Script" path="res://Scripts/Transiciones/Nivel 1/Corruptos/Derecha.gd" id="6_v1evm"]
-[ext_resource type="Script" uid="uid://dabm5r6oydae7" path="res://Scripts/Transiciones/Nivel 1/Corruptos/area_2d.gd" id="7_jjcum"]
-[ext_resource type="Script" path="res://Scripts/Transiciones/Nivel 1/Corruptos/Volve a fuera.gd" id="7_mf18m"]
+[ext_resource type="Script" uid="uid://bo6f6onplfb0b" path="res://Scripts/Transiciones/Teletransporte.gd" id="7_p1nf4"]
 [ext_resource type="PackedScene" uid="uid://dbhjm366egx3a" path="res://Escenas/Personajes/barra_de_vida.tscn" id="8_jjcum"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_quvfg"]
@@ -152,8 +149,11 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_quvfg")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ausyq"]
-radius = 36.0
-height = 176.0
+radius = 34.0
+height = 118.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuq6q"]
+size = Vector2(232, 232)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mf18m"]
 radius = 21.0
@@ -210,37 +210,37 @@ position = Vector2(55, 116)
 position = Vector2(1073, 114)
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=626310238]
-script = ExtResource("5_v1evm")
+script = ExtResource("7_p1nf4")
+escena_destino = "uid://8hbqoltql8da"
+punto_destino = "EntradaCueva"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1583242627]
 position = Vector2(-7, 269)
 shape = SubResource("CapsuleShape2D_ausyq")
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=1092781245]
-script = ExtResource("6_v1evm")
+script = ExtResource("7_p1nf4")
+escena_destino = "uid://dt3ei1qeoht14"
+punto_destino = "InstaKill"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1829000372]
-position = Vector2(1595, 272)
-shape = SubResource("CapsuleShape2D_ausyq")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D3" unique_id=954106695]
-position = Vector2(1763, 271)
-shape = SubResource("CapsuleShape2D_ausyq")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D3" unique_id=362424826]
-position = Vector2(1193, 643)
-shape = SubResource("CapsuleShape2D_ausyq")
+position = Vector2(1680, 303)
+shape = SubResource("RectangleShape2D_iuq6q")
 
 [node name="Area2D4" type="Area2D" parent="." unique_id=1033532726]
-script = ExtResource("7_mf18m")
+script = ExtResource("7_p1nf4")
+escena_destino = "uid://dx0qk20tm1vn8"
+punto_destino = "Salida de cueva"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=816284219]
-position = Vector2(574, 669)
+position = Vector2(579, 642)
 shape = SubResource("CapsuleShape2D_ausyq")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1793802944]
 position = Vector2(1, 5)
-script = ExtResource("7_jjcum")
+script = ExtResource("7_p1nf4")
+escena_destino = "uid://bptjhswwr822p"
+punto_destino = "EntradaBaja"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=577128104]
 position = Vector2(574, 66)
@@ -254,6 +254,15 @@ offset_left = 4.0
 offset_top = -31.0
 offset_right = 2107.0
 offset_bottom = 642.0
+
+[node name="EntradaDerecha" type="Marker2D" parent="." unique_id=539933263]
+position = Vector2(88, 276)
+
+[node name="EntradaPrincipal" type="Marker2D" parent="." unique_id=1778635451]
+position = Vector2(573, 539)
+
+[node name="EntradaArriba" type="Marker2D" parent="." unique_id=752761255]
+position = Vector2(577, 210)
 
 [connection signal="body_entered" from="Area2D2" to="TileMap/Enemigo" method="_on_area_2d_2_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
