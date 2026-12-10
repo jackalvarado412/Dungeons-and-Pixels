@@ -4,14 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://6nfbudmvf1ar" path="res://Arte/Mapa/tileset.png" id="2_gphg2"]
 [ext_resource type="Texture2D" uid="uid://0vghit7jckp" path="res://Arte/decos mazmorra01.png" id="3_80p18"]
 [ext_resource type="PackedScene" uid="uid://phk4nk0kbkkk" path="res://Escenas/Personajes/Player.tscn" id="4_ab7lk"]
-[ext_resource type="Script" uid="uid://cakhbxbavdvm3" path="res://Scripts/Transiciones/Nivel 2/8.2.gd" id="5_80p18"]
 [ext_resource type="PackedScene" uid="uid://dbhjm366egx3a" path="res://Escenas/Personajes/barra_de_vida.tscn" id="5_tayr7"]
-[ext_resource type="Script" uid="uid://jka61d1nniwg" path="res://Scripts/Transiciones/Nivel 2/zona6.2.gd" id="6_ab7lk"]
+[ext_resource type="Script" uid="uid://bo6f6onplfb0b" path="res://Scripts/Transiciones/Teletransporte.gd" id="5_x5moy"]
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="6_niknf"]
-
 [ext_resource type="PackedScene" uid="uid://bbybir4bowubj" path="res://Escenas/Items/MONEDA.tscn" id="z2_coin"]
 [ext_resource type="PackedScene" uid="uid://cx488ne5o6y4e" path="res://Escenas/Personajes/enemigo.tscn" id="z2_enemy"]
 [ext_resource type="PackedScene" uid="uid://cxmdkij3qpfnc" path="res://Escenas/Items/MemoriaRAM.tscn" id="z2_ram"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nkapo"]
 texture = ExtResource("2_gphg2")
 texture_region_size = Vector2i(32, 32)
@@ -952,9 +951,6 @@ layer_2/tile_data = PackedInt32Array(851986, 1376256, 19, 1048594, 1376256, 19, 
 layer_3/name = "Pilares"
 layer_4/name = "ObjetosL"
 
-[node name="Player" parent="." unique_id=824008184 instance=ExtResource("4_ab7lk")]
-position = Vector2(583, 459)
-
 [node name="LimitedeCamara" type="ReferenceRect" parent="." unique_id=429693507]
 offset_left = 463.0
 offset_top = -492.0
@@ -962,7 +958,9 @@ offset_right = 1137.0
 offset_bottom = 563.0
 
 [node name="Area2D2" type="Area2D" parent="LimitedeCamara" unique_id=165474650]
-script = ExtResource("5_80p18")
+script = ExtResource("5_x5moy")
+escena_destino = "uid://b8dhgwkfu7rw6"
+punto_destino = "EntradaBaja"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimitedeCamara/Area2D2" unique_id=833084785]
 position = Vector2(338, 1)
@@ -970,7 +968,9 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_tayr7")
 
 [node name="Area2D" type="Area2D" parent="LimitedeCamara" unique_id=316961276]
-script = ExtResource("6_ab7lk")
+script = ExtResource("5_x5moy")
+escena_destino = "uid://cnbl4wikrw1ax"
+punto_destino = "EntradaAlta"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimitedeCamara/Area2D" unique_id=807305582]
 position = Vector2(336, 1040)
@@ -981,17 +981,26 @@ shape = SubResource("CapsuleShape2D_niknf")
 
 [node name="Inventario_hud" parent="." unique_id=1849380305 instance=ExtResource("6_niknf")]
 
-[connection signal="body_entered" from="LimitedeCamara/Area2D2" to="LimitedeCamara/Area2D2" method="_on_body_entered"]
-[connection signal="body_entered" from="LimitedeCamara/Area2D" to="LimitedeCamara/Area2D" method="_on_body_entered"]
-
-[node name="EnemigoZona2A" parent="." instance=ExtResource("z2_enemy")]
+[node name="EnemigoZona2A" parent="." unique_id=154155713 instance=ExtResource("z2_enemy")]
 position = Vector2(700, -200)
 
-[node name="EnemigoZona2B" parent="." instance=ExtResource("z2_enemy")]
+[node name="EnemigoZona2B" parent="." unique_id=432608397 instance=ExtResource("z2_enemy")]
 position = Vector2(900, 200)
 
-[node name="RAMZona2" parent="." instance=ExtResource("z2_ram")]
+[node name="RAMZona2" parent="." unique_id=1922004905 instance=ExtResource("z2_ram")]
 position = Vector2(650, -300)
 
-[node name="MonedaZona2" parent="." instance=ExtResource("z2_coin")]
+[node name="MonedaZona2" parent="." unique_id=16798067 instance=ExtResource("z2_coin")]
 position = Vector2(850, 300)
+
+[node name="EntradaBaja" type="Marker2D" parent="." unique_id=1836599958]
+position = Vector2(799, 457)
+
+[node name="Player" parent="." unique_id=824008184 instance=ExtResource("4_ab7lk")]
+position = Vector2(809, 500)
+
+[node name="EntradaAlta" type="Marker2D" parent="." unique_id=1115291293]
+position = Vector2(800, -394)
+
+[connection signal="body_entered" from="LimitedeCamara/Area2D2" to="LimitedeCamara/Area2D2" method="_on_body_entered"]
+[connection signal="body_entered" from="LimitedeCamara/Area2D" to="LimitedeCamara/Area2D" method="_on_body_entered"]

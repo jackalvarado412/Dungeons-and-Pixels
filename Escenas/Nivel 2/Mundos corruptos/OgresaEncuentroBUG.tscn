@@ -319,15 +319,6 @@ sources/0 = SubResource("TileSetAtlasSource_6vdy0")
 radius = 30.0
 height = 74.0
 
-[sub_resource type="GDScript" id="GDScript_igtah"]
-script/source = "extends Area2D
-func _on_body_entered(body: Node2D) -> void:
-	if body.name == \"Player\":
-		call_deferred(\"change_scene\")
-func change_scene() -> void:
-	get_tree().change_scene_to_file(\"res://Escenas/Nivel 2/Mundos corruptos/GranPasillo.tscn\")
-"
-
 [node name="OgresaEncuentroBug" type="Node2D" unique_id=1368174560]
 position = Vector2(-489, 18)
 script = ExtResource("7_claud")
@@ -366,7 +357,9 @@ position = Vector2(575, 598)
 shape = SubResource("CapsuleShape2D_yyk48")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=168186876]
-script = SubResource("GDScript_igtah")
+script = ExtResource("6_33ynl")
+escena_destino = "uid://tjs0sem02jhm"
+punto_destino = "EntradaBaja"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=2129445049]
 position = Vector2(574, -62)
