@@ -1,17 +1,24 @@
 extends Area2D
 
+const BrilloRecolectable = preload("res://Scripts/Inventario/BrilloRecolectable.gd")
+
 @export var item_id: String = "Memoria_RAM"
 @export var cantidad: int = 1
 @export var icono: Texture2D
 
 var jugador_en_rango: Node2D = null
+var efecto_brillo: Node
 
-@onready var indicacion: Label = get_node_or_null("Indicacion")
+@onready var indicacion: Label = get_node_or_null("Label")
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+	efecto_brillo = BrilloRecolectable.new()
+	add_child(efecto_brillo)
+	efecto_brillo.configurar($Sprite2D)
 
 	if indicacion:
 		indicacion.text = "[E] Recoger"
@@ -37,10 +44,12 @@ func _process(_delta: float) -> void:
 			queue_free()
 		else:
 			print("No se pudo agregar el objeto. ¿Inventario lleno?")
-			
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Jugador"):
 		jugador_en_rango = body
+		efecto_brillo.set_en_rango(true)
 
 		if indicacion:
 			indicacion.show()
@@ -49,6 +58,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body == jugador_en_rango:
 		jugador_en_rango = null
+		efecto_brillo.set_en_rango(false)
 
 		if indicacion:
 			indicacion.hide()
