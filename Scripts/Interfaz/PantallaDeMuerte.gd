@@ -8,6 +8,9 @@ const AUDIOS_MUERTE := [
 ]
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	$Control/ZonaBotones.hide()
+	await get_tree().create_timer(1.0).timeout
+	$Control/ZonaBotones.show()
 	var reproductor := get_node_or_null("AudioStreamPlayer2D")
 	if reproductor:
 		reproductor.stream = AUDIOS_MUERTE.pick_random()

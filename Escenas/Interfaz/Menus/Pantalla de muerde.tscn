@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4xwmnvx3vs3v"]
 
 [ext_resource type="Script" uid="uid://b314wuyni7lm8" path="res://Scripts/Interfaz/PantallaDeMuerte.gd" id="1_jlmrb"]
+[ext_resource type="Texture2D" uid="uid://60ri75cweea6" path="res://Arte/Interfas/fondo derrota.png" id="2_0xa6r"]
 [ext_resource type="AudioStream" uid="uid://bxpccvv2d3cuo" path="res://Sonido/Piratas.mp3" id="2_jeefo"]
 [ext_resource type="AudioStream" uid="uid://dtqdakhj6n0a2" path="res://Sonido/Cache.mp3" id="3_u0la2"]
 [ext_resource type="AudioStream" uid="uid://bpphobrw0i1m8" path="res://Sonido/Fierro.mp3" id="4_jiuxc"]
@@ -21,6 +22,7 @@ stream_4/stream = ExtResource("6_05l5e")
 script = ExtResource("1_jlmrb")
 
 [node name="Control" type="Control" parent="." unique_id=1738496539]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +30,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1885446157]
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1098833937]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,39 +38,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 0, 0, 0.72156864)
+texture = ExtResource("2_0xa6r")
+expand_mode = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=1425885717]
+[node name="ZonaBotones" type="MarginContainer" parent="Control" unique_id=123010560]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -35.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=1434051312]
+[node name="Botones" type="HBoxContainer" parent="Control/ZonaBotones" unique_id=378650228]
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Titulo" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=978720358]
-layout_mode = 2
-text = "¿antivirus o antiskill?"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Subtitulo" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=487393455]
-layout_mode = 2
-text = "Servi quedo bugeada"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Reanudar" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1289541591]
+[node name="Reanudar" type="Button" parent="Control/ZonaBotones/Botones" unique_id=1289541591]
 custom_minimum_size = Vector2(210, 35)
 layout_mode = 2
-text = "REINICIAR"
+text = "REAPARECER"
 
-[node name="VolverMenu" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=158871821]
+[node name="VolverMenu" type="Button" parent="Control/ZonaBotones/Botones" unique_id=158871821]
 custom_minimum_size = Vector2(210, 35)
 layout_mode = 2
 text = "VOLVER AL MENU PRINCIPAL"
@@ -77,5 +70,5 @@ text = "VOLVER AL MENU PRINCIPAL"
 stream = SubResource("AudioStreamRandomizer_5k76d")
 autoplay = true
 
-[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/Reanudar" to="." method="_on_reanudar_pressed"]
-[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/VolverMenu" to="." method="_on_volver_menu_pressed"]
+[connection signal="pressed" from="Control/ZonaBotones/Botones/Reanudar" to="." method="_on_reanudar_pressed"]
+[connection signal="pressed" from="Control/ZonaBotones/Botones/VolverMenu" to="." method="_on_volver_menu_pressed"]
