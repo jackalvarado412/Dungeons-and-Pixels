@@ -20,7 +20,7 @@ var preparando_ataque := false
 var tiempo_carga_ataque: float = 0.0
 var nivel_carga_ataque: int = 0
 const DURACION_NIVEL_CARGA: float = 0.25
-const COOLDOWN_ATAQUE: float = 2.5
+const COOLDOWN_ATAQUE: float = 1
 const DISTANCIA_ATAQUE: float = 35.0
 
 var feedback_visual: Node
