@@ -126,7 +126,7 @@ func registrar_recolectable(objeto: Node) -> void:
 	if clave.is_empty():
 		push_warning("No se pudo identificar el objeto recogido.")
 		return
-		objetos_recogidos[clave] = true
+	objetos_recogidos[clave] = true
 	
 func obtener_precio_mejora(tipo: String) -> int:
 	if not MEJORAS_CLAUD.has(tipo):
