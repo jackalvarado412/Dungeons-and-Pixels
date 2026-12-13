@@ -1,6 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjxujud3p5a75"]
 
-[ext_resource type="Script" path="res://Scripts/Interfaz/Tienda/ClaudTienda.gd" id="1_shop"]
+[ext_resource type="Script" uid="uid://qenyjd14hhge" path="res://Scripts/Interfaz/Tienda/ClaudTienda.gd" id="1_shop"]
+[ext_resource type="FontFile" uid="uid://c0ty4qat2au5h" path="res://Dialogos/Fuentes/Silkscreen-Regular.ttf" id="2_1kdx5"]
+[ext_resource type="Texture2D" uid="uid://bmtjjcdinqdi2" path="res://Arte/cuadro texto.png" id="3_nirps"]
+[ext_resource type="Texture2D" uid="uid://dhj4rrqdd1sp2" path="res://Arte/cuadro texto precionado.png" id="4_0xb0t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shop"]
 bg_color = Color(0.055, 0.065, 0.075, 0.98)
@@ -14,23 +17,47 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
-bg_color = Color(0.13, 0.14, 0.15, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.65, 0.52, 0.29, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1kdx5"]
+texture = ExtResource("3_nirps")
 
-[node name="ClaudTienda" type="CanvasLayer"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nirps"]
+texture = ExtResource("4_0xb0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0xb0t"]
+texture = ExtResource("4_0xb0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8vnch"]
+texture = ExtResource("3_nirps")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hwysw"]
+texture = ExtResource("4_0xb0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mqgx1"]
+texture = ExtResource("4_0xb0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3uia"]
+texture = ExtResource("3_nirps")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7rida"]
+texture = ExtResource("4_0xb0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6xnmf"]
+texture = ExtResource("4_0xb0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n5l5x"]
+texture = ExtResource("3_nirps")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ix3on"]
+texture = ExtResource("4_0xb0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bymnh"]
+texture = ExtResource("4_0xb0t")
+
+[node name="ClaudTienda" type="CanvasLayer" unique_id=1275852193]
 layer = 110
 script = ExtResource("1_shop")
 
-[node name="Overlay" type="Control" parent="."]
+[node name="Overlay" type="Control" parent="." unique_id=1842338512]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,17 +65,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FondoOscuro" type="ColorRect" parent="Overlay"]
+[node name="FondoOscuro" type="ColorRect" parent="Overlay" unique_id=2067475005]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.72)
 mouse_filter = 1
+color = Color(0, 0, 0, 0.72)
 
-[node name="CenterContainer" type="CenterContainer" parent="Overlay"]
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=292895599]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,105 +83,140 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Overlay/CenterContainer"]
-custom_minimum_size = Vector2(560, 360)
+[node name="PanelContainer" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=1961763366]
+clip_contents = true
+custom_minimum_size = Vector2(480, 360)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_shop")
 
-[node name="MarginContainer" type="MarginContainer" parent="Overlay/CenterContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/CenterContainer/PanelContainer" unique_id=1346223998]
 layout_mode = 2
 theme_override_constants/margin_left = 22
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 22
 theme_override_constants/margin_bottom = 18
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer" unique_id=1264751236]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Titulo" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Titulo" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1169827967]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.91, 0.77, 0.49, 1)
+theme_override_fonts/font = ExtResource("2_1kdx5")
 theme_override_font_sizes/font_size = 24
-text = "TIENDA DE CLAUD"
+text = "TIENDA DE MEJORAS"
 horizontal_alignment = 1
 
-[node name="Subtitulo" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.8, 0.82, 1)
-text = "Elegí qué querés mejorar"
-horizontal_alignment = 1
-
-[node name="MonedasLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="MonedasLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1740890505]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.79, 0.43, 1)
+theme_override_fonts/font = ExtResource("2_1kdx5")
 theme_override_font_sizes/font_size = 20
 text = "Monedas disponibles: 0"
 horizontal_alignment = 1
 
-[node name="Separador1" type="HSeparator" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Separador1" type="HSeparator" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=77540707]
 layout_mode = 2
 
-[node name="VidaRow" type="HBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="VidaRow" type="HBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=732831589]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="VidaLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VidaRow"]
-custom_minimum_size = Vector2(250, 36)
+[node name="VidaLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VidaRow" unique_id=38142615]
+custom_minimum_size = Vector2(220, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-vertical_alignment = 1
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_1kdx5")
 text = "Vida máxima"
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="VidaButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VidaRow"]
-custom_minimum_size = Vector2(170, 36)
+[node name="VidaButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VidaRow" unique_id=340741230]
+custom_minimum_size = Vector2(150, 36)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_1kdx5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_1kdx5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_nirps")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0xb0t")
 text = "Comprar"
 
-[node name="DanioRow" type="HBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="DanioRow" type="HBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1114764837]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="DanioLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DanioRow"]
-custom_minimum_size = Vector2(250, 36)
+[node name="DanioLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DanioRow" unique_id=1827545759]
+custom_minimum_size = Vector2(220, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-vertical_alignment = 1
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_1kdx5")
 text = "Daño de ataque"
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="DanioButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DanioRow"]
-custom_minimum_size = Vector2(170, 36)
+[node name="DanioButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DanioRow" unique_id=747446901]
+custom_minimum_size = Vector2(150, 36)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_1kdx5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_8vnch")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hwysw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mqgx1")
 text = "Comprar"
 
-[node name="VelocidadRow" type="HBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="VelocidadRow" type="HBoxContainer" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1445359351]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="VelocidadLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VelocidadRow"]
-custom_minimum_size = Vector2(250, 36)
+[node name="VelocidadLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VelocidadRow" unique_id=96608860]
+custom_minimum_size = Vector2(220, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-vertical_alignment = 1
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_1kdx5")
 text = "Velocidad"
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="VelocidadButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VelocidadRow"]
-custom_minimum_size = Vector2(170, 36)
+[node name="VelocidadButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/VelocidadRow" unique_id=228270703]
+custom_minimum_size = Vector2(150, 36)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_1kdx5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_j3uia")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7rida")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6xnmf")
 text = "Comprar"
 
-[node name="EstadoLabel" type="Label" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="CerrarButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=131727007]
+custom_minimum_size = Vector2(150, 36)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.77, 0.61, 1)
-text = "Cada mejora puede comprarse hasta cinco veces."
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="CerrarButton" type="Button" parent="Overlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 12
+theme_override_fonts/font = ExtResource("2_1kdx5")
+theme_override_styles/normal = SubResource("StyleBoxTexture_n5l5x")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ix3on")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bymnh")
 text = "VOLVER"

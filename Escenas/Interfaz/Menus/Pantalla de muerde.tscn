@@ -3,10 +3,31 @@
 [ext_resource type="Script" uid="uid://b314wuyni7lm8" path="res://Scripts/Interfaz/PantallaDeMuerte.gd" id="1_jlmrb"]
 [ext_resource type="Texture2D" uid="uid://60ri75cweea6" path="res://Arte/Interfas/fondo derrota.png" id="2_0xa6r"]
 [ext_resource type="AudioStream" uid="uid://bxpccvv2d3cuo" path="res://Sonido/Piratas.mp3" id="2_jeefo"]
+[ext_resource type="FontFile" uid="uid://c0ty4qat2au5h" path="res://Dialogos/Fuentes/Silkscreen-Regular.ttf" id="3_cmco4"]
 [ext_resource type="AudioStream" uid="uid://dtqdakhj6n0a2" path="res://Sonido/Cache.mp3" id="3_u0la2"]
+[ext_resource type="Texture2D" uid="uid://bmtjjcdinqdi2" path="res://Arte/cuadro texto.png" id="4_0ihjk"]
 [ext_resource type="AudioStream" uid="uid://bpphobrw0i1m8" path="res://Sonido/Fierro.mp3" id="4_jiuxc"]
 [ext_resource type="AudioStream" uid="uid://dtof4it4bte48" path="res://Sonido/Subscripcion.mp3" id="5_0gtxj"]
+[ext_resource type="Texture2D" uid="uid://dhj4rrqdd1sp2" path="res://Arte/cuadro texto precionado.png" id="5_2yalc"]
 [ext_resource type="AudioStream" uid="uid://bt4mvro3nwdp0" path="res://Sonido/Reiniciar un segundo.mp3" id="6_05l5e"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_020b0"]
+texture = ExtResource("4_0ihjk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_66uxh"]
+texture = ExtResource("5_2yalc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ch8ie"]
+texture = ExtResource("5_2yalc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cmco4"]
+texture = ExtResource("4_0ihjk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0ihjk"]
+texture = ExtResource("5_2yalc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2yalc"]
+texture = ExtResource("5_2yalc")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5k76d"]
 random_pitch = 1.0594631
@@ -59,16 +80,31 @@ alignment = 1
 [node name="Reanudar" type="Button" parent="Control/ZonaBotones/Botones" unique_id=1289541591]
 custom_minimum_size = Vector2(210, 35)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_cmco4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_020b0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_66uxh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ch8ie")
 text = "REAPARECER"
 
 [node name="VolverMenu" type="Button" parent="Control/ZonaBotones/Botones" unique_id=158871821]
 custom_minimum_size = Vector2(210, 35)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_cmco4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_cmco4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0ihjk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2yalc")
 text = "VOLVER AL MENU PRINCIPAL"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=559847058]
 stream = SubResource("AudioStreamRandomizer_5k76d")
-autoplay = true
 
 [connection signal="pressed" from="Control/ZonaBotones/Botones/Reanudar" to="." method="_on_reanudar_pressed"]
 [connection signal="pressed" from="Control/ZonaBotones/Botones/VolverMenu" to="." method="_on_volver_menu_pressed"]

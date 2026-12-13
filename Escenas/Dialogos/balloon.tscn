@@ -175,7 +175,6 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Dialogue..."
 fit_content = false
-horizontal_alignment = 3
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/ContentMargin/HBoxContainer" unique_id=1162966119]
 custom_minimum_size = Vector2(20, 10)

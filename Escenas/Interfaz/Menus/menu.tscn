@@ -3,6 +3,45 @@
 [ext_resource type="Script" uid="uid://bx4cv0jn5t7mo" path="res://Scripts/Interfaz/menu_pausa.gd" id="1_svwiw"]
 [ext_resource type="Texture2D" uid="uid://drfm6kb8tkns8" path="res://Arte/Interfas/recuadro pausa.png" id="2_nm2sr"]
 [ext_resource type="PackedScene" uid="uid://ccmgijpwe854" path="res://Escenas/Interfaz/Inventario/inventario_ui.tscn" id="2_sjxsj"]
+[ext_resource type="Texture2D" uid="uid://bmtjjcdinqdi2" path="res://Arte/cuadro texto.png" id="3_h32ve"]
+[ext_resource type="FontFile" uid="uid://c0ty4qat2au5h" path="res://Dialogos/Fuentes/Silkscreen-Regular.ttf" id="3_p7u45"]
+[ext_resource type="Texture2D" uid="uid://dhj4rrqdd1sp2" path="res://Arte/cuadro texto precionado.png" id="4_p7u45"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vuek2"]
+texture = ExtResource("3_h32ve")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pij5e"]
+texture = ExtResource("4_p7u45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tayvc"]
+texture = ExtResource("4_p7u45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ek54n"]
+texture = ExtResource("3_h32ve")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j4ovk"]
+texture = ExtResource("4_p7u45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yjg86"]
+texture = ExtResource("4_p7u45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lhbuc"]
+texture = ExtResource("3_h32ve")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f4rwr"]
+texture = ExtResource("4_p7u45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jf1ss"]
+texture = ExtResource("4_p7u45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ro7p3"]
+texture = ExtResource("3_h32ve")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2fvnj"]
+texture = ExtResource("4_p7u45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_42bu4"]
+texture = ExtResource("4_p7u45")
 
 [node name="Menu" type="CanvasLayer" unique_id=1415445810]
 process_mode = 3
@@ -21,8 +60,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -19.0
-offset_bottom = -19.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.23529412)
@@ -57,25 +94,59 @@ offset_right = 44.0
 offset_bottom = 68.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Continuar" type="Button" parent="Control/ventana/VBoxContainer" unique_id=1626403853]
+custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_p7u45")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vuek2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pij5e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tayvc")
 text = "Continuar
 "
 
 [node name="Inventario" type="Button" parent="Control/ventana/VBoxContainer" unique_id=275438853]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_p7u45")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ek54n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_j4ovk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yjg86")
 text = "Inventario"
 
 [node name="Opciones" type="Button" parent="Control/ventana/VBoxContainer" unique_id=1008956259]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_p7u45")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lhbuc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_f4rwr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jf1ss")
 text = "Opciones
 
 "
 
 [node name="Salir" type="Button" parent="Control/ventana/VBoxContainer" unique_id=1604205739]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_p7u45")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ro7p3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2fvnj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_42bu4")
 text = "Salir
 "
 

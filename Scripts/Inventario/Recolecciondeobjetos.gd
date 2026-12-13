@@ -13,13 +13,22 @@ var efecto_brillo: Node
 
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
-
+	# Comprobar si ya fue recogido anteriormente.
+	if GameState.recolectable_ya_recogido(self):
+		monitoring = false
+		monitorable = false
+		queue_free()
+		return
+	# Conectar señales.
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
+	if not body_exited.is_connected(_on_body_exited):
+		body_exited.connect(_on_body_exited)
+	# Crear el controlador visual.
 	efecto_brillo = BrilloRecolectable.new()
 	add_child(efecto_brillo)
 	efecto_brillo.configurar($Sprite2D)
-
+	# Configurar indicación.
 	if indicacion:
 		indicacion.text = "[E] Recoger"
 		indicacion.hide()
@@ -40,6 +49,7 @@ func _process(_delta: float) -> void:
 			return
 
 		if GameState.agregar_item(item_id, textura, cantidad):
+			GameState.registrar_recolectable(self)
 			print("Recogiste: ", item_id)
 			queue_free()
 		else:
@@ -49,8 +59,8 @@ func _process(_delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Jugador"):
 		jugador_en_rango = body
-		efecto_brillo.set_en_rango(true)
-
+		if is_instance_valid(efecto_brillo):
+			efecto_brillo.set_en_rango(true)
 		if indicacion:
 			indicacion.show()
 
@@ -58,7 +68,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body == jugador_en_rango:
 		jugador_en_rango = null
-		efecto_brillo.set_en_rango(false)
-
+		if is_instance_valid(efecto_brillo):
+			efecto_brillo.set_en_rango(false)
 		if indicacion:
 			indicacion.hide()

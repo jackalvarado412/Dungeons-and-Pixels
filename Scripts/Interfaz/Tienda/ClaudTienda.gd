@@ -53,11 +53,11 @@ func _actualizar_boton(tipo: String, etiqueta: Label, boton: Button) -> void:
 
 	match tipo:
 		"vida":
-			descripcion = "Vida máxima  |  Nivel %d/5  |  +10 PV" % nivel
+			descripcion = "Nivel %d/5  |  +10 Vida Maxima" % nivel
 		"danio":
-			descripcion = "Daño de ataque  |  Nivel %d/5  |  +5 daño" % nivel
+			descripcion = "Nivel %d/5  |  +5 daño" % nivel
 		"velocidad":
-			descripcion = "Velocidad  |  Nivel %d/5  |  +10 velocidad" % nivel
+			descripcion = "Nivel %d/5  |  +10 velocidad" % nivel
 
 	etiqueta.text = descripcion
 
@@ -65,7 +65,7 @@ func _actualizar_boton(tipo: String, etiqueta: Label, boton: Button) -> void:
 		boton.text = "MAX"
 		boton.disabled = true
 	else:
-		boton.text = "Comprar · %d monedas" % precio
+		boton.text = "Comprar · %d" % precio
 		boton.disabled = false
 
 

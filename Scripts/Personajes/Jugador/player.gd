@@ -126,9 +126,6 @@ func morir():
 		return
 	player_alive = false
 	print("GAME OVER")
-	# Reiniciamos los datos globales para la próxima partida
-	GameState.vida_actual = GameState.vida_maxima
-	GameState.pociones = 0
 	var pantalla = PANTALLA_MUERTE.instantiate()
 	get_tree().current_scene.add_child(pantalla)
 	queue_free()

@@ -33,7 +33,8 @@ var will_hide_balloon: bool = false
 
 ## Dictionary for ephemeral variables.
 var locals: Dictionary = {}
-
+var ruta_voz_actual: String = ""
+var personaje_voz_actual: String = ""
 var _locale: String = TranslationServer.get_locale()
 
 ## The current dialogue line.
@@ -45,6 +46,8 @@ var dialogue_line: DialogueLine:
 		else:
 			if is_instance_valid(audio_stream_player):
 				audio_stream_player.stop()
+				ruta_voz_actual = ""
+				personaje_voz_actual = ""
 
 			if owner == null:
 				queue_free()
@@ -185,22 +188,34 @@ func apply_dialogue_line() -> void:
 	balloon.show()
 	will_hide_balloon = false
 
-	# Stop the previous voice.
 	# Detener el audio anterior
-	audio_stream_player.stop()
-
-	# Reproducir el audio de esta línea
+	# Reproducir una nueva locución solo cuando corresponda.
+	# Gestionar audio de las locuciones.
 	if dialogue_line.has_tag("voice"):
-		var ruta_audio: String = str(dialogue_line.get_tag_value("voice"))
-		print("AUDIO DETECTADO: ", ruta_audio)
+		var ruta_audio: String = str(
+		dialogue_line.get_tag_value("voice")
+	)
+# Evitar reiniciar la misma locución.
+		if ruta_audio != ruta_voz_actual or not audio_stream_player.playing:
+			var audio: AudioStream = load(ruta_audio) as AudioStream
+			if audio != null:
+				audio_stream_player.stop()
+				audio_stream_player.stream = audio
+				audio_stream_player.play()
+				ruta_voz_actual = ruta_audio
+				personaje_voz_actual = dialogue_line.character
+			else:
+				push_warning("No se pudo cargar el audio: " + ruta_audio)
 
-		var audio: AudioStream = load(ruta_audio) as AudioStream
-
-		if audio != null:
-			audio_stream_player.stream = audio
-			audio_stream_player.play()
-		else:
-			push_warning("No se pudo cargar el audio: " + ruta_audio)
+	# Si cambia el personaje y no tiene nueva locución,
+	# detener el audio anterior.
+	elif (
+		not personaje_voz_actual.is_empty()
+		and dialogue_line.character != personaje_voz_actual
+	):
+		audio_stream_player.stop()
+		ruta_voz_actual = ""
+		personaje_voz_actual = ""
 
 	# Mostrar el texto
 	dialogue_label.show()
@@ -263,8 +278,8 @@ func _actualizar_apariencia_dialogo() -> void:
 		outer_margin.offset_left = 80.0
 		outer_margin.offset_right = -80.0
 
-		content_margin.add_theme_constant_override("margin_left", 145)
-		content_margin.add_theme_constant_override("margin_right", 28)
+		content_margin.add_theme_constant_override("margin_left", 185)
+		content_margin.add_theme_constant_override("margin_right", 85)
 		content_margin.add_theme_constant_override("margin_top", 30)
 		content_margin.add_theme_constant_override("margin_bottom", 22)
 

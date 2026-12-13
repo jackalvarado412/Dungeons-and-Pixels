@@ -20,8 +20,15 @@ func _ready() -> void:
 	else:
 		print("❌ No se encontró el nodo AudioStreamPlayer2D")
 func _on_reanudar_pressed() -> void:
+	if not GameState.restaurar_checkpoint():
+		push_error("No se pudo restaurar el checkpoint.")
+		return
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Escenas/Nivel 1/Mundos corruptos/mundo.tscn")
+	var resultado = get_tree().change_scene_to_file(
+		GameState.checkpoint_escena
+	)
+	if resultado != OK:
+		push_error("No se pudo cargar la escena del checkpoint.")
 func _on_volver_menu_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Escenas/Interfaz/Menus/menu_principal.tscn")

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cxxbfkp6a70rj" path="res://Escenas/Interfaz/Inventario/Inventario_hud.tscn" id="3_w2i32"]
 [ext_resource type="Texture2D" uid="uid://cakocfsvcjq16" path="res://Arte/TITULO.png" id="4_ix6fq"]
 [ext_resource type="Texture2D" uid="uid://bmtjjcdinqdi2" path="res://Arte/cuadro texto.png" id="5_sbtme"]
+[ext_resource type="FontFile" uid="uid://c0ty4qat2au5h" path="res://Dialogos/Fuentes/Silkscreen-Regular.ttf" id="5_vslsq"]
+[ext_resource type="Texture2D" uid="uid://dhj4rrqdd1sp2" path="res://Arte/cuadro texto precionado.png" id="6_mmnah"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r8c17"]
 texture = ExtResource("4_ix6fq")
@@ -12,8 +14,20 @@ texture = ExtResource("4_ix6fq")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1g0g"]
 texture = ExtResource("5_sbtme")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vslsq"]
+texture = ExtResource("6_mmnah")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oo7yh"]
+texture = ExtResource("6_mmnah")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fnbj4"]
 texture = ExtResource("5_sbtme")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qnh2e"]
+texture = ExtResource("6_mmnah")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vp2tt"]
+texture = ExtResource("6_mmnah")
 
 [node name="MenuPrincipal" type="Control" unique_id=152493606]
 layout_mode = 3
@@ -72,7 +86,14 @@ theme_override_constants/separation = 16
 [node name="Jugar" type="Button" parent="Botones" unique_id=1351979304]
 custom_minimum_size = Vector2(220, 48)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_vslsq")
 theme_override_styles/normal = SubResource("StyleBoxTexture_d1g0g")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vslsq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_oo7yh")
 action_mode = 0
 text = "JUGAR"
 icon_alignment = 1
@@ -80,7 +101,14 @@ icon_alignment = 1
 [node name="Salir" type="Button" parent="Botones" unique_id=1344461204]
 custom_minimum_size = Vector2(220, 48)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_vslsq")
 theme_override_styles/normal = SubResource("StyleBoxTexture_fnbj4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qnh2e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vp2tt")
 text = "SALIR"
 icon_alignment = 1
 expand_icon = true

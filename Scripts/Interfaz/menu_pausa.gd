@@ -1,5 +1,5 @@
 extends CanvasLayer
-@onready var botones_menu: VBoxContainer = $Control/VBoxContainer
+@onready var botones_menu: VBoxContainer = $Control/ventana/VBoxContainer
 @onready var inventario_ui: Control = $Control/InventarioUI
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
